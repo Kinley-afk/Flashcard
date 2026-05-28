@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard Study Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+  <header>
+    <h1>Flashcard</h1>
+    <p id="headerInfo"></p>
+  </header>
+ 
+  <main>
+ 
+    <section id="viewHome">
+      <div class="home-layout">
+ 
+        <div class="form-box">
+          <h2 id="formTitle">Add a Card</h2>
+          <form id="cardForm">
+            <label for="inputQuestion">Question</label>
+            <textarea id="inputQuestion" placeholder="Enter your question here..."></textarea>
+            <p class="error-msg" id="errorQuestion"></p>
+ 
+            <label for="inputAnswer">Answer</label>
+            <textarea id="inputAnswer" placeholder="Enter the answer here..."></textarea>
+            <p class="error-msg" id="errorAnswer"></p>
+ 
+            <div class="form-buttons">
+              <button type="submit" id="btnSubmit">Add Card</button>
+              <button type="button" id="btnCancel" class="btn-cancel hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+ 
+        <div class="deck-box">
+          <div class="deck-top">
+            <h2>Your Deck <span id="cardCount">(0 cards)</span></h2>
+            <div>
+              <button id="btnShuffle" disabled>Shuffle</button>
+              <button id="btnStudy" disabled class="btn-study">Study Now</button>
+            </div>
+          </div>
+          <p id="emptyMsg">No cards yet. Add your first card above!</p>
+          <ul id="cardList"></ul>
+        </div>
+ 
+      </div>
+    </section>
+ 
+    <section id="viewStudy" class="hidden">
+      <div class="study-layout">
+ 
+        <div class="progress-area">
+          <p id="progressLabel">Card 1 of 0</p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+ 
+        <div class="score-area">
+          <div class="score-box correct-box">
+            <span id="scoreCorrect">0</span>
+            <p>Correct</p>
+          </div>
+          <div class="score-box incorrect-box">
+            <span id="scoreIncorrect">0</span>
+            <p>Incorrect</p>
+          </div>
+        </div>
+ 
+        <div class="card-scene">
+          <div class="flashcard" id="flashcard">
+            <div class="card-front">
+              <small>Question</small>
+              <p id="cardFront"></p>
+              <small class="hint">Click card to flip</small>
+            </div>
+            <div class="card-back">
+              <small>Answer</small>
+              <p id="cardBack"></p>
+              <small class="hint">Click card to flip back</small>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="study-buttons">
+          <button id="btnIncorrect" class="btn-wrong" disabled>✗ Incorrect</button>
+          <button id="btnFlip">↺ Flip</button>
+          <button id="btnCorrect" class="btn-right" disabled>✓ Correct</button>
+        </div>
+ 
+        <button id="btnExitStudy" class="btn-exit">← Back to Deck</button>
+ 
+      </div>
+    </section>
+ 
+    <section id="viewSummary" class="hidden">
+      <div class="summary-layout">
+        <h2 id="summaryTitle">Session Complete!</h2>
+        <p id="summaryMessage"></p>
+ 
+        <div class="summary-scores">
+          <div class="score-box correct-box">
+            <span id="summaryCorrect">0</span>
+            <p>Correct</p>
+          </div>
+          <div class="score-box incorrect-box">
+            <span id="summaryIncorrect">0</span>
+            <p>Incorrect</p>
+          </div>
+        </div>
+ 
+        <div class="summary-buttons">
+          <button id="btnRestart">Study Again</button>
+          <button id="btnBackToDeck" class="btn-cancel">Back to Deck</button>
+        </div>
+      </div>
+    </section>
+ 
+  </main>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
